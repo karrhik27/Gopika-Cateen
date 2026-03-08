@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canteen Tamil Nadu — Authentic Flavours</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c0392b;--red2:#922b21;--gold:#e67e22;
+  --cream:#fff8f0;--dark:#1a0500;--gray:#6b4f3a;
+  --lgray:#f7ede2;--green:#27ae60;
+  --sh:0 4px 24px rgba(0,0,0,.13);--sh2:0 2px 10px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:'Poppins',sans-serif;}
+
+/* ───── LOGIN PAGE ───── */
+#lp{position:fixed;inset:0;z-index:10000;display:flex;overflow:hidden;background:#fff;}
+#lp.gone{display:none!important;}
+.lp-left{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px;}
+.lp-bg{position:absolute;inset:0;background:linear-gradient(150deg,#1a0500,#6b1a0a,#c0392b);}
+.lp-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;}
+.lp-inner{position:relative;z-index:1;text-align:center;max-width:400px;}
+.lp-brand{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#fff;margin-bottom:8px;}
+.lp-brand span{color:var(--gold);}
+.lp-tag{color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:36px;line-height:1.7;}
+.lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.lp-tile{border-radius:14px;overflow:hidden;height:130px;position:relative;}
+.lp-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+.lp-tile span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.82),transparent);color:#fff;font-size:.72rem;font-weight:700;padding:8px 10px;}
+.lp-right{width:500px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;padding:48px;}
+.lp-box{width:100%;max-width:390px;}
+.lp-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--red);margin-bottom:4px;}
+.lp-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--dark);margin-bottom:4px;}
+.lp-hint{font-size:.84rem;color:var(--gray);margin-bottom:26px;line-height:1.6;}
+.lp-tabs{display:flex;background:var(--lgray);border-radius:12px;padding:4px;margin-bottom:20px;gap:4px;}
+.lp-tab{flex:1;padding:10px;text-align:center;border-radius:9px;cursor:pointer;font-weight:700;font-size:.88rem;color:var(--gray);border:none;background:none;font-family:'Poppins',sans-serif;transition:all .2s;}
+.lp-tab.active{background:#fff;color:var(--red);box-shadow:0 2px 10px rgba(0,0,0,.09);}
+.lp-err{display:none;background:#fff0ee;border:1.5px solid #f5c6c0;border-radius:10px;padding:10px 14px;color:var(--red);font-size:.82rem;font-weight:600;margin-bottom:14px;}
+.lp-inp{width:100%;padding:13px 16px;border:2px solid #e8ddd4;border-radius:12px;font-size:.9rem;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s;background:var(--lgray);margin-bottom:12px;display:block;}
+.lp-inp:focus{border-color:var(--red);background:#fff;}
+.lp-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.lp-2col .lp-inp{margin-bottom:0;}
+.lp-btn{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;transition:background .2s;margin-top:4px;}
+.lp-btn:hover{background:var(--red2);}
+.lp-or{text-align:center;color:#ccc;font-size:.8rem;margin:14px 0;position:relative;}
+.lp-or::before,.lp-or::after{content:'';position:absolute;top:50%;width:44%;height:1px;background:#eee;}
+.lp-or::before{left:0;}.lp-or::after{right:0;}
+.lp-admin-btn{width:100%;padding:12px;border:2px solid #ddd;border-radius:12px;background:#fafafa;font-weight:600;font-size:.85rem;color:var(--gray);cursor:pointer;transition:all .2s;}
+.lp-admin-btn:hover{border-color:var(--red);color:var(--red);}
+.lp-skip{display:block;text-align:center;margin-top:18px;color:#bbb;font-size:.8rem;cursor:pointer;background:none;border:none;width:100%;transition:color .2s;}
+.lp-skip:hover{color:var(--red);}
+@media(max-width:800px){.lp-left{display:none;}.lp-right{width:100%;}}
+
+/* ───── NAV ───── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.09);height:68px;display:flex;align-items:center;padding:0 32px;gap:20px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;color:var(--red);}
+.logo span{color:var(--dark);}
+.nav-links{display:flex;gap:22px;list-style:none;margin-left:auto;}
+.nav-links a{font-size:.88rem;font-weight:600;color:var(--gray);padding:4px 0;border-bottom:2px solid transparent;transition:all .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--red);border-color:var(--red);}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:16px;}
+#ulabel{font-size:.82rem;font-weight:700;color:var(--dark);}
+.nbtn{padding:8px 20px;border:2px solid var(--red);color:var(--red);background:transparent;border-radius:50px;font-weight:700;font-size:.85rem;transition:all .2s;}
+.nbtn:hover{background:var(--red);color:#fff;}
+.cart-btn{background:var(--red);color:#fff;border:none;border-radius:50px;padding:8px 18px;font-weight:700;font-size:.85rem;display:flex;align-items:center;gap:7px;transition:background .2s;}
+.cart-btn:hover{background:var(--red2);}
+.cartc{background:var(--gold);color:#fff;border-radius:50%;width:20px;height:20px;font-size:.68rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+
+/* ───── HERO ───── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:68px;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a0500 0%,#4a1010 45%,#7a2020 80%,#a03030 100%);}
+.hero-ov{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1600&q=75') center/cover;opacity:.22;}
+.hero-c{position:relative;z-index:2;text-align:center;max-width:820px;padding:20px;}
+.hero-badge{display:inline-block;background:rgba(192,57,43,.85);color:#fff;padding:6px 22px;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.hero-h{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,5.2rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;}
+.hero-h em{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.78);margin-bottom:36px;line-height:1.8;}
+.hsearch{display:flex;max-width:560px;margin:0 auto 30px;border-radius:50px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3);}
+.hsearch input{flex:1;padding:16px 26px;border:none;outline:none;font-size:.95rem;font-family:'Poppins',sans-serif;}
+.hsearch button{padding:16px 28px;background:var(--red);color:#fff;border:none;font-weight:700;font-size:.9rem;}
+.hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-p{padding:14px 36px;background:var(--red);color:#fff;border:none;border-radius:50px;font-weight:700;font-size:.95rem;transition:all .25s;box-shadow:0 4px 20px rgba(192,57,43,.45);}
+.btn-p:hover{background:var(--red2);transform:translateY(-2px);}
+.btn-ow{padding:14px 36px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:50px;font-weight:600;font-size:.95rem;transition:all .2s;}
+.btn-ow:hover{background:rgba(255,255,255,.1);}
+.hstats{display:flex;gap:44px;justify-content:center;margin-top:52px;flex-wrap:wrap;}
+.stn{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#fff;}
+.stl{font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.scroll-dn{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:1.4rem;animation:bd 2s infinite;}
+@keyframes bd{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-9px);}}
+
+/* ───── SECTION COMMON ───── */
+section{padding:80px 32px;}
+.sec-t{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;text-align:center;color:var(--dark);}
+.sec-s{text-align:center;color:var(--gray);font-size:.9rem;margin-top:8px;}
+.divider{width:54px;height:4px;background:var(--red);border-radius:2px;margin:14px auto 50px;}
+
+/* ───── CATEGORIES ───── */
+.cat-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.cat-card{background:var(--cream);border-radius:18px;padding:22px 18px;text-align:center;min-width:110px;cursor:pointer;border:2px solid transparent;transition:all .25s;box-shadow:var(--sh2);}
+.cat-card:hover,.cat-card.active{border-color:var(--red);background:#fff;transform:translateY(-5px);box-shadow:0 12px 32px rgba(192,57,43,.16);}
+.cat-em{font-size:2.2rem;margin-bottom:8px;display:block;}
+.cat-n{font-weight:700;font-size:.82rem;}
+.cat-c{font-size:.72rem;color:var(--gray);margin-top:3px;}
+
+/* ───── MENU / FOOD GRID ───── */
+.filter-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.fbtn{padding:9px 22px;border:2px solid #ddd;background:#fff;border-radius:50px;font-weight:600;font-size:.82rem;color:var(--gray);transition:all .2s;}
+.fbtn:hover,.fbtn.active{border-color:var(--red);background:var(--red);color:#fff;}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:24px;max-width:1200px;margin:0 auto;}
+
+/* ───── FOOD CARD ───── */
+.fcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);transition:all .3s;cursor:pointer;display:flex;flex-direction:column;}
+.fcard:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,.13);}
+.fcard-img{height:192px;position:relative;overflow:hidden;background:#f5e8de;flex-shrink:0;}
+.fcard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.fcard:hover .fcard-img img{transform:scale(1.07);}
+.fbadge{position:absolute;top:12px;left:12px;padding:5px 13px;border-radius:50px;font-size:.68rem;font-weight:700;z-index:2;letter-spacing:.3px;text-transform:uppercase;}
+.badge-veg{background:#27ae60;color:#fff;}
+.badge-new{background:var(--red);color:#fff;}
+.badge-pop{background:var(--gold);color:#fff;}
+.fcard-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;}
+.fcard-rest{font-size:.67rem;color:var(--red);font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;}
+.fcard-name{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:700;margin-bottom:6px;line-height:1.3;}
+.fcard-desc{font-size:.78rem;color:var(--gray);line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px;}
+/* ─ FOOT: price left, + button right ─ */
+.fcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;}
+.fcard-price-wrap{}
+.fcard-price{font-family:'Playfair Display',serif;font-size:1.32rem;font-weight:900;color:var(--red);line-height:1;}
+.fcard-meta{font-size:.72rem;color:var(--gray);margin-top:3px;}
+.fcard-meta .star{color:var(--gold);}
+/* ── THE ADD BUTTON — highly visible ── */
+.add-btn{
+  width:44px;height:44px;min-width:44px;
+  background:var(--red);color:#fff;
+  border:none;border-radius:50%;
+  font-size:1.7rem;font-weight:300;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .22s;
+  box-shadow:0 4px 14px rgba(192,57,43,.45);
+  cursor:pointer;
+}
+.add-btn:hover{background:var(--red2);transform:scale(1.12);box-shadow:0 6px 20px rgba(192,57,43,.6);}
+.add-btn:active{transform:scale(.95);}
+
+/* ───── SPECIALS ───── */
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin:0 auto;}
+.scard{border-radius:22px;min-height:220px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
+.scard-img{position:absolute;inset:0;}
+.scard-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.scard::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.87) 0%,rgba(0,0,0,.2) 55%,transparent 100%);}
+.scard-c{position:relative;z-index:1;}
+.scard-lbl{font-size:.68rem;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.scard-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:5px;}
+.scard-sub{font-size:.8rem;color:rgba(255,255,255,.72);}
+.scard-btn{margin-top:14px;padding:9px 22px;background:var(--red);color:#fff;border:none;border-radius:50px;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s;display:inline-block;}
+.scard-btn:hover{background:var(--red2);}
+
+/* ───── RESTAURANTS ───── */
+.rest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;max-width:1100px;margin:0 auto;}
+.rcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);transition:all .3s;cursor:pointer;}
+.rcard:hover{transform:translateY(-5px);box-shadow:var(--sh);}
+.rcard-img{height:165px;background:linear-gradient(135deg,#c0392b,#e67e22);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+.rst-badge{position:absolute;top:12px;right:12px;padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700;}
+.rb-open{background:#27ae60;color:#fff;}.rb-busy{background:var(--gold);color:#fff;}
+.rcard-body{padding:18px;}
+.rcard-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:6px;}
+.rcard-meta{display:flex;gap:14px;font-size:.78rem;color:var(--gray);flex-wrap:wrap;}
+
+/* ───── HOW IT WORKS ───── */
+#how{background:var(--dark);}
+.steps{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;max-width:1000px;margin:0 auto;}
+.step{text-align:center;flex:1;min-width:180px;max-width:220px;}
+.step-n{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.step-ic{font-size:1.8rem;margin-bottom:8px;}
+.step-t{font-weight:700;font-size:1rem;color:#fff;margin-bottom:8px;}
+.step-d{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.7;}
+
+/* ───── REVIEWS ───── */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;max-width:1100px;margin:0 auto;}
+.rvc{background:var(--lgray);border-radius:18px;padding:24px;}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.rv-av{width:46px;height:46px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0;}
+.rv-name{font-weight:700;font-size:.92rem;}
+.rv-date{font-size:.72rem;color:var(--gray);}
+.rv-stars{color:var(--gold);font-size:.9rem;margin-bottom:10px;}
+.rv-text{font-size:.82rem;color:var(--gray);line-height:1.7;}
+.rv-food{font-size:.72rem;color:var(--red);font-weight:700;margin-top:10px;}
+.rev-form{max-width:600px;margin:50px auto 0;background:var(--lgray);border-radius:22px;padding:32px;}
+.rev-form h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:22px;}
+.star-sel{display:flex;gap:8px;margin-bottom:16px;font-size:1.6rem;cursor:pointer;}
+.star-sel span{color:#ddd;transition:color .15s;}
+.star-sel span.on{color:var(--gold);}
+
+/* ───── CONTACT ───── */
+.con-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:700px;margin:0 auto 40px;}
+.con-card{background:#fff;border-radius:18px;padding:28px;text-align:center;box-shadow:var(--sh2);}
+.con-icon{font-size:2rem;margin-bottom:10px;}
+.con-tit{font-weight:700;margin-bottom:6px;}
+.con-val{font-size:.85rem;color:var(--gray);}
+.nl-form{display:flex;max-width:460px;margin:0 auto;border-radius:50px;overflow:hidden;box-shadow:var(--sh2);}
+.nl-form input{flex:1;padding:14px 22px;border:none;outline:none;font-family:'Poppins',sans-serif;font-size:.9rem;}
+.nl-form button{padding:14px 24px;background:var(--red);color:#fff;border:none;font-weight:700;font-size:.85rem;white-space:nowrap;}
+
+/* ───── FOOTER ───── */
+footer{background:var(--dark);color:rgba(255,255,255,.72);padding:60px 32px 24px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px;}
+.ft-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--red);}
+.ft-logo span{color:#fff;}
+.ft-desc{margin-top:14px;font-size:.82rem;line-height:1.8;}
+.ft-col h4{font-weight:700;color:#fff;margin-bottom:16px;font-size:.9rem;}
+.ft-col ul{list-style:none;}
+.ft-col li{margin-bottom:8px;}
+.ft-col a{color:rgba(255,255,255,.6);font-size:.82rem;transition:color .2s;}
+.ft-col a:hover{color:var(--red);}
+.ft-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;font-size:.78rem;flex-wrap:wrap;gap:8px;}
+
+/* ───── MODALS ───── */
+.modal{display:none;position:fixed;inset:0;z-index:1200;align-items:center;justify-content:center;padding:16px;}
+.modal.open{display:flex;}
+.m-back{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);}
+.m-box{position:relative;z-index:1;background:#fff;border-radius:26px;padding:36px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;animation:mIn .3s ease;box-shadow:0 30px 80px rgba(0,0,0,.28);}
+.m-wide{max-width:620px;}
+@keyframes mIn{from{opacity:0;transform:scale(.93) translateY(18px);}to{opacity:1;transform:none;}}
+.m-x{position:absolute;top:16px;right:16px;background:var(--lgray);border:none;border-radius:50%;width:34px;height:34px;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.m-x:hover{background:var(--red);color:#fff;}
+.m-tit{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;margin-bottom:22px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-weight:600;font-size:.82rem;margin-bottom:7px;color:var(--gray);}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 16px;border:2px solid #e8ddd4;border-radius:12px;font-size:.9rem;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s;background:var(--lgray);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red);background:#fff;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.btn-full{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:.95rem;transition:all .2s;margin-top:6px;}
+.btn-full:hover{background:var(--red2);}
+.pay-opts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.pay-opt{flex:1;min-width:110px;padding:12px 14px;border:2px solid #e8ddd4;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.pay-opt input{width:16px;height:16px;cursor:pointer;}
+.pay-opt:has(input:checked){border-color:var(--red);background:#fff5f0;}
+
+/* ───── CART SIDEBAR ───── */
+.cart-side{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#fff;z-index:1100;box-shadow:-8px 0 40px rgba(0,0,0,.13);transition:right .32s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.cart-side.open{right:0;}
+.cart-hd{padding:24px;border-bottom:1px solid #f0e6dc;display:flex;justify-content:space-between;align-items:center;}
+.cart-hd h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;}
+.cart-cls{background:none;border:none;font-size:1.3rem;color:var(--gray);}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px;}
+.ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f7ede2;align-items:center;}
+.ci-img{width:58px;height:58px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--lgray);}
+.ci-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.ci-info{flex:1;}
+.ci-name{font-weight:700;font-size:.88rem;margin-bottom:2px;}
+.ci-rest{font-size:.72rem;color:var(--gray);}
+.ci-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.ci-price{font-weight:800;color:var(--red);font-size:.92rem;}
+.qty-row{display:flex;align-items:center;gap:8px;}
+.qbtn{width:26px;height:26px;border-radius:7px;border:none;background:var(--lgray);font-size:.9rem;font-weight:700;transition:all .15s;cursor:pointer;}
+.qbtn:hover{background:var(--red);color:#fff;}
+.cart-ft{padding:20px 24px;border-top:1px solid #f0e6dc;}
+.ctrow{display:flex;justify-content:space-between;font-size:.84rem;color:var(--gray);margin-bottom:6px;}
+.ctgrand{display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--dark);padding-top:10px;border-top:2px solid var(--red);margin-bottom:16px;}
+.cart-empty{text-align:center;padding:50px 20px;color:var(--gray);}
+.cart-empty .big{font-size:3.5rem;margin-bottom:12px;}
+
+/* ───── ADMIN PANEL ───── */
+#admin{display:none;position:fixed;inset:0;z-index:2000;background:var(--lgray);overflow-y:auto;}
+#admin.open{display:block;}
+.adm-hd{background:var(--dark);color:#fff;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;}
+.adm-hd h2{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;}
+.adm-cls{background:rgba(255,255,255,.1);border:none;color:#fff;padding:7px 18px;border-radius:8px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;}
+.adm-body{padding:32px;max-width:1250px;margin:0 auto;}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:32px;}
+.as-c{background:#fff;border-radius:18px;padding:24px;box-shadow:var(--sh2);}
+.as-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--red);}
+.as-l{font-size:.8rem;color:var(--gray);margin-top:3px;}
+.adm-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.adm-tab{padding:9px 22px;border-radius:9px;border:none;background:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:.82rem;color:var(--gray);transition:all .2s;box-shadow:var(--sh2);cursor:pointer;}
+.adm-tab.active{background:var(--red);color:#fff;}
+.adm-panel{background:#fff;border-radius:18px;box-shadow:var(--sh2);overflow:hidden;}
+.ap-hd{padding:20px 24px;border-bottom:1px solid #f0e6dc;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ap-hd h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{padding:12px 18px;text-align:left;font-size:.75rem;font-weight:700;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;background:var(--lgray);}
+td{padding:14px 18px;border-bottom:1px solid #f7ede2;font-size:.83rem;}
+tr:last-child td{border:none;}
+.sb{padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700;}
+.sp{background:#fff3cd;color:#856404;}.sr{background:#cce5ff;color:#004085;}.sk{background:#d4edda;color:#155724;}.sd{background:#e2e3e5;color:#383d41;}
+.act-sel{border:2px solid #e8ddd4;border-radius:8px;padding:5px 10px;font-family:'Poppins',sans-serif;font-size:.78rem;outline:none;cursor:pointer;}
+.sbar{padding:8px 14px;border:2px solid #e8ddd4;border-radius:10px;font-family:'Poppins',sans-serif;font-size:.82rem;outline:none;min-width:200px;}
+.bar-c{display:flex;align-items:flex-end;gap:10px;height:150px;}
+.bw{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;border-radius:6px 6px 0 0;background:var(--lgray);}
+.bar.hi{background:var(--red);}
+.bl,.bv{font-size:.63rem;color:var(--gray);}
+.pb-w{margin-bottom:12px;}
+.pb-i{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:5px;}
+.pb-bg{height:8px;background:var(--lgray);border-radius:50px;}
+.pb-fill{height:100%;background:var(--red);border-radius:50px;}
+
+/* ───── TOAST ───── */
+#toasts{position:fixed;bottom:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none;}
+.toast{background:var(--dark);color:#fff;padding:14px 20px;border-radius:12px;font-size:.84rem;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);animation:tIn .3s ease;min-width:240px;pointer-events:auto;}
+.t-s{border-left:4px solid var(--green);}
+.t-e{border-left:4px solid var(--red);}
+.t-i{border-left:4px solid var(--gold);}
+@keyframes tIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:none;}}
+
+/* ───── ORDER CONFIRM ───── */
+.oconf{text-align:center;padding:10px 0 20px;}
+.bigck{font-size:4rem;margin-bottom:12px;}
+.oid-box{background:var(--lgray);border-radius:12px;padding:16px;margin:16px 0;font-weight:700;font-size:1rem;color:var(--red);}
+
+/* ───── PROMO BAR ───── */
+.promo{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;text-align:center;padding:10px 20px;font-size:.82rem;font-weight:600;position:relative;}
+.promo-x{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;}
+
+/* ───── TRACK STEPS ───── */
+.ts-wrap{display:flex;flex-direction:column;}
+.ts-row{display:flex;gap:14px;padding:12px 0;position:relative;}
+.ts-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.ts-done{background:var(--green);color:#fff;}
+.ts-act{background:var(--red);color:#fff;animation:pulse 1.5s infinite;}
+.ts-wait{background:#e0d8d0;color:#999;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.4);}50%{box-shadow:0 0 0 9px rgba(192,57,43,0);}}
+.ts-line{position:absolute;left:16px;top:46px;width:2px;height:calc(100% - 34px);background:#e0d8d0;}
+.ts-line.d{background:var(--green);}
+.ts-t{font-weight:700;font-size:.88rem;}
+.ts-d{font-size:.75rem;color:var(--gray);margin-top:2px;}
+
+@media(max-width:768px){
+  nav{padding:0 16px;gap:12px;}.nav-links{display:none;}
+  section{padding:55px 16px;}
+  .sp-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+  .con-cards{grid-template-columns:1fr;}
+  .cart-side{width:100%;right:-100%;}
+  .fg-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="toasts"></div>
+
+<!-- ═══════════ LOGIN PAGE ═══════════ -->
+<div id="lp">
+  <div class="lp-left">
+    <div class="lp-bg">
+      <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=900&q=70" alt="">
+    </div>
+    <div class="lp-inner">
+      <div class="lp-brand">Gopika <span>Canteen</span></div>
+      <p class="lp-tag">Authentic Tamil Nadu flavours<br>delivered fresh to your door</p>
+      <div class="lp-grid">
+        <div class="lp-tile">
+          <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80" alt="Ghee Roast Dosa">
+          <span>Ghee Roast Dosa</span>
+        </div>
+        <div class="lp-tile">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&q=80" alt="Ambur Biryani">
+          <span>Ambur Biryani</span>
+        </div>
+        <div class="lp-tile">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt="Chettinad Curry">
+          <span>Chettinad Curry</span>
+        </div>
+        <div class="lp-tile">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80" alt="Crispy Vadai">
+          <span>Crispy Vadai</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-right">
+    <div class="lp-box">
+      <div class="lp-logo">&#127859; Canteen Tamil Nadu</div>
+      <div class="lp-title">Welcome!</div>
+      <p class="lp-hint">New here? Click <strong>Register</strong> to create your account first, then use Login.</p>
+
+      <div class="lp-tabs">
+        <button class="lp-tab active" id="lp-tl" onclick="lpSwitch('login')">&#128274; Login</button>
+        <button class="lp-tab" id="lp-tr" onclick="lpSwitch('reg')">&#128279; Register</button>
+      </div>
+
+      <div class="lp-err" id="lp-err"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="lp-login-form">
+        <input class="lp-inp" type="email" id="lp-lemail" placeholder="Email address" autocomplete="email">
+        <input class="lp-inp" type="password" id="lp-lpass" placeholder="Password" autocomplete="current-password">
+        <button class="lp-btn" onclick="doLpLogin()">Sign In &#8594;</button>
+        <div class="lp-or">or</div>
+        <button class="lp-admin-btn" onclick="lpGoAdmin()">&#127978; Restaurant Owner Login</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="lp-reg-form" style="display:none;">
+        <div class="lp-2col">
+          <input class="lp-inp" type="text" id="lp-rfn" placeholder="First name" autocomplete="given-name">
+          <input class="lp-inp" type="text" id="lp-rln" placeholder="Last name" autocomplete="family-name">
+        </div>
+        <input class="lp-inp" type="email" id="lp-remail" placeholder="Email address" autocomplete="email">
+        <input class="lp-inp" type="tel" id="lp-rphone" placeholder="Phone number" autocomplete="tel">
+        <input class="lp-inp" type="password" id="lp-rpass" placeholder="Password (min 6 characters)" autocomplete="new-password">
+        <button class="lp-btn" onclick="doLpRegister()">Create Account &#8594;</button>
+      </div>
+
+      <button class="lp-skip" onclick="lpSkip()">Skip &mdash; Browse as guest</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo" id="promo">
+  &#127881; Grand Opening &mdash; <strong>20% OFF</strong> on orders above &#8377;499 | Code: <strong>Canteen20</strong>
+  <button class="promo-x" onclick="this.parentElement.remove()">&#10005;</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Gopika <span>Canteen</span></div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span id="ulabel" style="display:none;"></span>
+    <button class="nbtn" id="nav-login-btn" onclick="document.getElementById('lp').classList.remove('gone')">Login / Register</button>
+    <button class="nbtn" id="nav-logout-btn" style="display:none;" onclick="doLogout()">Logout</button>
+    <button class="cart-btn" onclick="toggleCart(true)">&#128722; Cart <span class="cartc" id="cartc">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-c">
+    <div class="hero-badge">&#10022; South India's #1 Gopika Canteen</div>
+    <h1 class="hero-h">Authentic <em>Tamil</em><br>Flavours, Delivered</h1>
+    <p class="hero-sub">From crispy dosas to rich biryanis — explore 50+ Tamil Nadu specialties<br>and top restaurant dishes, all in one place.</p>
+    <div class="hsearch">
+      <input type="text" id="hsearch" placeholder="Search food, restaurants..." oninput="filterMenu(this.value)">
+      <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Search</button>
+    </div>
+    <div class="hbtns">
+      <button class="btn-p" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+      <button class="btn-ow" onclick="openModal('track-modal')">Track Order</button>
+    </div>
+    <div class="hstats">
+      <div><div class="stn">50+</div><div class="stl">Tamil Dishes</div></div>
+      <div><div class="stn">12</div><div class="stl">Restaurants</div></div>
+      <div><div class="stn">4.8&#9733;</div><div class="stl">Rating</div></div>
+      <div><div class="stn">25 min</div><div class="stl">Avg Delivery</div></div>
+    </div>
+  </div>
+  <div class="scroll-dn">&#8595;</div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" style="background:#fff;">
+  <h2 class="sec-t">Browse Categories</h2>
+  <div class="divider"></div>
+  <div class="cat-grid">
+    <div class="cat-card active" onclick="catCk(this,'all')"><span class="cat-em">&#127869;</span><div class="cat-n">All Items</div><div class="cat-c">60+ items</div></div>
+    <div class="cat-card" onclick="catCk(this,'dosa')"><span class="cat-em">&#129379;</span><div class="cat-n">Dosa &amp; Idli</div><div class="cat-c">10 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'rice')"><span class="cat-em">&#127834;</span><div class="cat-n">Rice &amp; Biryani</div><div class="cat-c">10 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'curry')"><span class="cat-em">&#127835;</span><div class="cat-n">Curries</div><div class="cat-c">8 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'snack')"><span class="cat-em">&#129382;</span><div class="cat-n">Snacks</div><div class="cat-c">10 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'burger')"><span class="cat-em">&#127828;</span><div class="cat-n">Burgers</div><div class="cat-c">4 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'pizza')"><span class="cat-em">&#127829;</span><div class="cat-n">Pizza</div><div class="cat-c">4 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'dessert')"><span class="cat-em">&#127854;</span><div class="cat-n">Desserts</div><div class="cat-c">6 items</div></div>
+    <div class="cat-card" onclick="catCk(this,'drinks')"><span class="cat-em">&#9749;</span><div class="cat-n">Drinks</div><div class="cat-c">8 items</div></div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section style="background:var(--cream);padding:80px 32px;">
+  <h2 class="sec-t">Today's Specials</h2>
+  <div class="divider"></div>
+  <div class="sp-grid">
+    <div class="scard">
+      <div class="scard-img"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700&q=80" alt="Ghee Roast Dosa"></div>
+      <div class="scard-c">
+        <div class="scard-lbl">&#128293; Chef's Signature</div>
+        <div class="scard-name">Ghee Roast Dosa</div>
+        <div class="scard-sub">Crispy paper dosa, golden ghee, chutney &amp; sambar</div>
+        <button class="scard-btn" onclick="addToCart({id:901,name:'Ghee Roast Dosa',price:89,img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',restaurant:'Murugan Idli Shop',category:'dosa',veg:true})">Order Now &mdash; &#8377;89</button>
+      </div>
+    </div>
+    <div class="scard">
+      <div class="scard-img"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=700&q=80" alt="Ambur Biryani"></div>
+      <div class="scard-c">
+        <div class="scard-lbl">&#11088; Most Ordered</div>
+        <div class="scard-name">Ambur Star Biryani</div>
+        <div class="scard-sub">Seeraga samba rice, slow-cooked mutton, traditional spices</div>
+        <button class="scard-btn" onclick="addToCart({id:902,name:'Ambur Star Biryani',price:249,img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=300',restaurant:'Star Biryani House',category:'rice',veg:false})">Order Now &mdash; &#8377;249</button>
+      </div>
+    </div>
+    <div class="scard">
+      <div class="scard-img"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700&q=80" alt="Filter Coffee"></div>
+      <div class="scard-c">
+        <div class="scard-lbl">&#9749; Best Brew</div>
+        <div class="scard-name">Filter Coffee</div>
+        <div class="scard-sub">Traditional South Indian decoction, frothy and strong</div>
+        <button class="scard-btn" onclick="addToCart({id:903,name:'Filter Coffee',price:35,img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300',restaurant:'Murugan Idli Shop',category:'drinks',veg:true})">Order Now &mdash; &#8377;35</button>
+      </div>
+    </div>
+    <div class="scard">
+      <div class="scard-img"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&q=80" alt="Crispy Vadai"></div>
+      <div class="scard-c">
+        <div class="scard-lbl">&#127919; Street Favourite</div>
+        <div class="scard-name">Crispy Vadai Combo</div>
+        <div class="scard-sub">2 medu vadas, coconut chutney, sambar, filter coffee</div>
+        <button class="scard-btn" onclick="addToCart({id:904,name:'Vadai Combo',price:59,img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300',restaurant:'Saravana Bhavan',category:'snack',veg:true})">Order Now &mdash; &#8377;59</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="background:var(--lgray);">
+  <h2 class="sec-t">Our Full Menu</h2>
+  <p class="sec-s">60+ authentic Tamil dishes + popular favourites from partner restaurants</p>
+  <div class="divider"></div>
+  <div class="filter-row">
+    <button class="fbtn active" onclick="setFilter(this,'all')">All</button>
+    <button class="fbtn" onclick="setFilter(this,'veg')">&#129382; Veg Only</button>
+    <button class="fbtn" onclick="setFilter(this,'dosa')">Dosa &amp; Idli</button>
+    <button class="fbtn" onclick="setFilter(this,'rice')">Rice</button>
+    <button class="fbtn" onclick="setFilter(this,'curry')">Curries</button>
+    <button class="fbtn" onclick="setFilter(this,'snack')">Snacks</button>
+    <button class="fbtn" onclick="setFilter(this,'burger')">Burgers</button>
+    <button class="fbtn" onclick="setFilter(this,'pizza')">Pizza</button>
+    <button class="fbtn" onclick="setFilter(this,'dessert')">Desserts</button>
+    <button class="fbtn" onclick="setFilter(this,'drinks')">Drinks</button>
+  </div>
+  <div class="food-grid" id="food-grid"></div>
+  <div style="text-align:center;margin-top:36px;" id="lmw">
+    <button onclick="loadMore()" style="padding:13px 36px;background:#fff;border:2px solid var(--red);color:var(--red);border-radius:50px;font-weight:700;font-size:.9rem;cursor:pointer;">Load More</button>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section id="restaurants" style="background:#fff;">
+  <h2 class="sec-t">Partner Restaurants</h2>
+  <p class="sec-s">Authentic kitchens committed to quality and tradition</p>
+  <div class="divider"></div>
+  <div class="rest-grid" id="rest-grid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <h2 class="sec-t" style="color:#fff;">How It Works</h2>
+  <p class="sec-s" style="color:rgba(255,255,255,.55);">Order your favourite food in 4 simple steps</p>
+  <div class="divider"></div>
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><div class="step-ic">&#128269;</div><div class="step-t">Browse &amp; Discover</div><div class="step-d">Explore 50+ Tamil dishes filtered by category, price or rating.</div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-ic">&#128722;</div><div class="step-t">Add to Cart</div><div class="step-d">Select items, customise quantities, review your order summary.</div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-ic">&#9989;</div><div class="step-t">Place &amp; Pay</div><div class="step-d">Fill delivery details, choose COD/UPI/Card and confirm.</div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-ic">&#128523;</div><div class="step-t">Track &amp; Enjoy</div><div class="step-d">Track your order live and leave a review once delivered!</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:#fff;">
+  <h2 class="sec-t">Customer Reviews</h2>
+  <p class="sec-s">What our customers say about Canteen</p>
+  <div class="divider"></div>
+  <div class="rev-grid" id="rev-grid"></div>
+  <div class="rev-form">
+    <h3>&#9997;&#65039; Write a Review</h3>
+    <p style="font-size:.84rem;color:var(--gray);margin-bottom:18px;">Share your experience to help others discover great food!</p>
+    <div class="fg"><label>Your Name</label><input type="text" id="rv-name" placeholder="Enter your name"></div>
+    <div class="fg"><label>Food / Restaurant</label><input type="text" id="rv-food" placeholder="e.g. Dosa at Murugan Idli Shop"></div>
+    <div class="fg"><label>Rating</label>
+      <div class="star-sel" id="star-sel">
+        <span onclick="setStars(1)">&#9733;</span><span onclick="setStars(2)">&#9733;</span>
+        <span onclick="setStars(3)">&#9733;</span><span onclick="setStars(4)">&#9733;</span>
+        <span onclick="setStars(5)">&#9733;</span>
+      </div>
+    </div>
+    <div class="fg"><label>Your Review</label><textarea id="rv-text" rows="3" placeholder="Tell us about your experience..."></textarea></div>
+    <button class="btn-full" onclick="submitReview()">Submit Review &#127775;</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--lgray);">
+  <h2 class="sec-t">Stay Connected</h2>
+  <div class="divider"></div>
+  <div class="con-cards">
+    <div class="con-card"><div class="con-icon">&#128222;</div><div class="con-tit">Call Us</div><div class="con-val">+91 98765 43210</div></div>
+    <div class="con-card"><div class="con-icon">&#9993;&#65039;</div><div class="con-tit">Email</div><div class="con-val"><a href="mailto:hello@Canteen.in" style="color:var(--red);font-weight:600;">hello@Canteen.in</a></div></div>
+    <div class="con-card"><div class="con-icon">&#128205;</div><div class="con-tit">Location</div><div class="con-val">Floor 2, City Mall, Chennai</div></div>
+  </div>
+  <p style="text-align:center;color:var(--gray);margin-bottom:20px;font-size:.9rem;">Subscribe for exclusive deals &amp; Tamil food features</p>
+  <div class="nl-form">
+    <input type="email" id="nl-em" placeholder="your@email.com">
+    <button onclick="subscribe()">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">Gopika <span>Canteen</span></div>
+      <p class="ft-desc">Chennai's premier Gopika Canteen. Celebrating authentic Tamil cuisine alongside modern favourites, delivered fresh to your doorstep.</p>
+    </div>
+    <div class="ft-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#restaurants">Restaurants</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+    <div class="ft-col"><h4>Customer</h4><ul>
+      <li><a href="#" onclick="document.getElementById('lp').classList.remove('gone');return false;">Login / Register</a></li>
+      <li><a href="#" onclick="openModal('track-modal');return false;">Track Order</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul></div>
+    <div class="ft-col"><h4>Restaurant Owners</h4><ul>
+      <li><a href="#" onclick="openModal('admin-login-modal');return false;">Owner Login</a></li>
+      <li><a href="#">Partner With Us</a></li>
+    </ul></div>
+  </div>
+  <div class="ft-bot">
+    <span>&#169; 2025 Canteen Tamil Nadu. All rights reserved.</span>
+    <span>Made with &#10084;&#65039; for Tamil food lovers</span>
+  </div>
+</footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal" id="admin-login-modal">
+  <div class="m-back" onclick="closeModal('admin-login-modal')"></div>
+  <div class="m-box">
+    <button class="m-x" onclick="closeModal('admin-login-modal')">&#10005;</button>
+    <h2 class="m-tit">&#127978; Owner Login</h2>
+    <div class="fg"><label>Owner Email</label><input type="email" id="al-em" placeholder="owner@Canteen.in"></div>
+    <div class="fg"><label>Password</label><input type="password" id="al-pw" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"></div>
+    <p style="font-size:.78rem;color:var(--gray);margin-bottom:14px;">Demo: <strong>owner@Canteen.in</strong> / <strong>admin123</strong></p>
+    <button class="btn-full" onclick="doAdminLogin()">Access Dashboard &#8594;</button>
+  </div>
+</div>
+
+<!-- FOOD DETAIL MODAL -->
+<div class="modal" id="food-modal">
+  <div class="m-back" onclick="closeModal('food-modal')"></div>
+  <div class="m-box m-wide">
+    <button class="m-x" onclick="closeModal('food-modal')">&#10005;</button>
+    <div id="food-modal-body"></div>
+  </div>
+</div>
+
+<!-- ORDER CHECKOUT MODAL -->
+<div class="modal" id="order-modal">
+  <div class="m-back" onclick="closeModal('order-modal')"></div>
+  <div class="m-box m-wide">
+    <button class="m-x" onclick="closeModal('order-modal')">&#10005;</button>
+    <h2 class="m-tit">Place Your Order &#128722;</h2>
+    <div id="order-sum" style="background:var(--lgray);border-radius:14px;padding:16px;margin-bottom:22px;max-height:200px;overflow-y:auto;"></div>
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--gray);">&#128205; Delivery Details</h3>
+    <div class="fg-row">
+      <div class="fg"><label>Full Name *</label><input type="text" id="o-name" placeholder="Your Name"></div>
+      <div class="fg"><label>Phone *</label><input type="tel" id="o-phone" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="fg"><label>Delivery Address *</label><textarea id="o-addr" rows="2" placeholder="Flat, Street, Area, City"></textarea></div>
+    <div class="fg-row">
+      <div class="fg"><label>City</label><input type="text" id="o-city" value="Chennai"></div>
+      <div class="fg"><label>Pincode</label><input type="text" id="o-pin" placeholder="600001"></div>
+    </div>
+    <div class="fg"><label>Special Instructions</label><input type="text" id="o-notes" placeholder="e.g. Extra spicy, no onions..."></div>
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--gray);">&#128179; Payment</h3>
+    <div class="pay-opts">
+      <label class="pay-opt"><input type="radio" name="pay" value="cod" checked> &#128181; Cash on Delivery</label>
+      <label class="pay-opt"><input type="radio" name="pay" value="upi"> &#128241; UPI / GPay</label>
+      <label class="pay-opt"><input type="radio" name="pay" value="card"> &#128179; Card</label>
+    </div>
+    <div style="background:var(--lgray);border-radius:12px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:600;">Total Payable</span>
+      <span style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--red);" id="o-total">&#8377;0</span>
+    </div>
+    <button class="btn-full" onclick="placeOrder()">&#9989; Confirm Order</button>
+  </div>
+</div>
+
+<!-- ORDER CONFIRMED MODAL -->
+<div class="modal" id="conf-modal">
+  <div class="m-back"></div>
+  <div class="m-box" style="text-align:center;">
+    <div class="oconf">
+      <div class="bigck">&#127881;</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;margin-bottom:8px;">Order Placed!</h3>
+      <p style="color:var(--gray);font-size:.88rem;margin-bottom:12px;">Your food is being prepared.</p>
+      <div class="oid-box" id="conf-oid"></div>
+      <p style="font-size:.8rem;color:var(--gray);margin-bottom:20px;">Estimated delivery: <strong>25-35 minutes</strong></p>
+      <button class="btn-full" onclick="closeModal('conf-modal');openModal('track-modal')">&#128205; Track My Order</button>
+      <button onclick="closeModal('conf-modal')" style="width:100%;padding:11px;background:none;border:none;color:var(--gray);margin-top:8px;font-weight:600;cursor:pointer;">Continue Browsing</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRACK MODAL -->
+<div class="modal" id="track-modal">
+  <div class="m-back" onclick="closeModal('track-modal')"></div>
+  <div class="m-box">
+    <button class="m-x" onclick="closeModal('track-modal')">&#10005;</button>
+    <h2 class="m-tit">&#128205; Track Order</h2>
+    <div class="fg">
+      <label>Enter Order ID</label>
+      <div style="display:flex;gap:10px;">
+        <input type="text" id="track-inp" placeholder="e.g. FC-2025-001" style="flex:1;">
+        <button onclick="doTrack()" style="padding:12px 20px;background:var(--red);color:#fff;border:none;border-radius:12px;font-weight:700;cursor:pointer;">Track</button>
+      </div>
+    </div>
+    <div id="track-result" style="display:none;margin-top:20px;">
+      <div style="background:var(--lgray);border-radius:12px;padding:14px;margin-bottom:18px;">
+        <div style="font-weight:700;" id="tr-id"></div>
+        <div style="font-size:.75rem;color:var(--gray);" id="tr-meta"></div>
+      </div>
+      <div class="ts-wrap" id="ts-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-side" id="cart-side">
+  <div class="cart-hd">
+    <h3>Your Cart &#128722;</h3>
+    <button class="cart-cls" onclick="toggleCart(false)">&#10005;</button>
+  </div>
+  <div class="cart-items" id="cart-wrap">
+    <div class="cart-empty"><div class="big">&#128722;</div><p style="font-weight:700;">Your cart is empty</p><p style="font-size:.8rem;margin-top:6px;color:#bbb;">Add delicious food to get started</p></div>
+  </div>
+  <div class="cart-ft" id="cart-ft" style="display:none;">
+    <div class="ctrow"><span>Subtotal</span><span id="ct-sub">&#8377;0</span></div>
+    <div class="ctrow"><span>Delivery Fee</span><span>&#8377;40</span></div>
+    <div class="ctrow"><span>GST (5%)</span><span id="ct-tax">&#8377;0</span></div>
+    <div class="ctgrand"><span>Total</span><span id="ct-grand">&#8377;0</span></div>
+    <button class="btn-full" onclick="openCheckout()">Proceed to Checkout &#8594;</button>
+    <button onclick="clearCart()" style="width:100%;padding:9px;background:none;border:none;color:var(--gray);font-family:'Poppins',sans-serif;margin-top:6px;font-size:.82rem;cursor:pointer;">Clear Cart</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin">
+  <div class="adm-hd">
+    <h2>&#127869; Canteen Owner Dashboard</h2>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <span style="font-size:.82rem;color:rgba(255,255,255,.7);" id="adm-name"></span>
+      <button class="adm-cls" onclick="closeAdmin()">&#8592; Back to Site</button>
+    </div>
+  </div>
+  <div class="adm-body">
+    <div class="adm-stats" id="adm-stats"></div>
+    <div class="adm-tabs">
+      <button class="adm-tab active" onclick="admTab(this,'ao')">&#128203; Orders</button>
+      <button class="adm-tab" onclick="admTab(this,'am')">&#127869; Menu</button>
+      <button class="adm-tab" onclick="admTab(this,'aa')">&#128202; Analytics</button>
+      <button class="adm-tab" onclick="admTab(this,'ar')">&#11088; Reviews</button>
+    </div>
+    <div id="ao" class="adm-panel">
+      <div class="ap-hd"><h3>Live Orders</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input class="sbar" type="text" placeholder="Search orders..." oninput="filtOrders(this.value)">
+          <select class="sbar" id="sfilt" onchange="filtOrders()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="preparing">Preparing</option>
+            <option value="ready">Ready</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Time</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="otbody"></tbody></table></div>
+    </div>
+    <div id="am" class="adm-panel" style="display:none;">
+      <div class="ap-hd"><h3>Menu Items</h3>
+        <button onclick="openModal('add-item-modal')" style="padding:9px 20px;background:var(--red);color:#fff;border:none;border-radius:9px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;">+ Add Item</button>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Type</th><th>Action</th></tr></thead><tbody id="mtbody"></tbody></table></div>
+    </div>
+    <div id="aa" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;" id="analytics-wrap"></div>
+    </div>
+    <div id="ar" class="adm-panel" style="display:none;">
+      <div class="ap-hd"><h3>Customer Reviews</h3></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Customer</th><th>Food</th><th>Rating</th><th>Review</th><th>Date</th><th>Action</th></tr></thead><tbody id="rtbody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ITEM MODAL -->
+<div class="modal" id="add-item-modal">
+  <div class="m-back" onclick="closeModal('add-item-modal')"></div>
+  <div class="m-box">
+    <button class="m-x" onclick="closeModal('add-item-modal')">&#10005;</button>
+    <h2 class="m-tit">Add Menu Item</h2>
+    <div class="fg"><label>Item Name *</label><input type="text" id="ni-name" placeholder="e.g. Chettinad Chicken Curry"></div>
+    <div class="fg-row">
+      <div class="fg"><label>Price (&#8377;) *</label><input type="number" id="ni-price" placeholder="149"></div>
+      <div class="fg"><label>Category *</label>
+        <select id="ni-cat">
+          <option value="dosa">Dosa &amp; Idli</option><option value="rice">Rice &amp; Biryani</option>
+          <option value="curry">Curries</option><option value="snack">Snacks</option>
+          <option value="burger">Burger</option><option value="pizza">Pizza</option>
+          <option value="dessert">Dessert</option><option value="drinks">Drinks</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg-row">
+      <div class="fg"><label>Restaurant</label><input type="text" id="ni-rest" placeholder="Restaurant Name"></div>
+      <div class="fg"><label>Type</label><select id="ni-type"><option value="">Non-Veg</option><option value="veg">Veg</option></select></div>
+    </div>
+    <div class="fg"><label>Description</label><textarea id="ni-desc" rows="2" placeholder="Brief description..."></textarea></div>
+    <div class="fg"><label>Prep Time (min)</label><input type="number" id="ni-prep" placeholder="15"></div>
+    <button class="btn-full" onclick="addMenuItem()">Add to Menu &#9989;</button>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// FOOD DATABASE — every dish has its own correct image
+// =====================================================
+const DB = [
+  // ── DOSA & IDLI ──
+  {id:1,  name:'Plain Dosa',          cat:'dosa',  price:45,  r:4.7, rest:'Murugan Idli Shop',  prep:8,  veg:true,  badge:'veg', desc:'Thin crispy rice-lentil crepe with coconut chutney and sambar',
+   img:'https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=80'},
+  {id:2,  name:'Masala Dosa',         cat:'dosa',  price:65,  r:4.9, rest:'Murugan Idli Shop',  prep:10, veg:true,  badge:'veg', desc:'Crispy dosa filled with spiced potato masala, served with 3 chutneys',
+   img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80'},
+  {id:3,  name:'Ghee Roast Dosa',     cat:'dosa',  price:89,  r:4.8, rest:'Murugan Idli Shop',  prep:10, veg:true,  badge:'pop', desc:'Golden dosa roasted in pure ghee, crispy and flavourful',
+   img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80'},
+  {id:4,  name:'Rava Dosa',           cat:'dosa',  price:70,  r:4.6, rest:'Saravana Bhavan',    prep:12, veg:true,  badge:'veg', desc:'Lacy semolina dosa with onions and peppercorns, thin and crisp',
+   img:'https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=80'},
+  {id:5,  name:'Onion Uthappam',      cat:'dosa',  price:60,  r:4.5, rest:'Saravana Bhavan',    prep:12, veg:true,  badge:'veg', desc:'Thick soft dosa topped with onions, tomatoes, green chilies',
+   img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80'},
+  {id:6,  name:'Idli (4 pcs)',        cat:'dosa',  price:40,  r:4.8, rest:'Murugan Idli Shop',  prep:8,  veg:true,  badge:'veg', desc:'Steamed soft rice cakes served with sambar and two chutneys',
+   img:'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&q=80'},
+  {id:7,  name:'Mini Idli Sambar',    cat:'dosa',  price:55,  r:4.7, rest:'Murugan Idli Shop',  prep:8,  veg:true,  badge:'veg', desc:'16 bite-sized idlis dunked in aromatic sambar, temple-style',
+   img:'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&q=80'},
+  {id:8,  name:'Set Dosa (3 pcs)',    cat:'dosa',  price:55,  r:4.7, rest:'Saravana Bhavan',    prep:10, veg:true,  badge:'veg', desc:'3 soft spongy dosas with veg sagu and chutney',
+   img:'https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=80'},
+  {id:9,  name:'Kuzhi Paniyaram',     cat:'dosa',  price:50,  r:4.6, rest:'Amma Samayal',       prep:12, veg:true,  badge:'veg', desc:'Fluffy fermented rice dumplings, sweet and savory varieties',
+   img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80'},
+  {id:10, name:'Pesarattu',           cat:'dosa',  price:65,  r:4.4, rest:'Andhra Mess',        prep:10, veg:true,  badge:'veg', desc:'Green moong dal dosa with ginger chutney, high protein',
+   img:'https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=80'},
+
+  // ── RICE & BIRYANI ──
+  {id:11, name:'Ambur Mutton Biryani',      cat:'rice', price:249, r:4.9, rest:'Star Biryani House',  prep:30, veg:false, badge:'pop', desc:'Seeraga samba rice with slow-cooked mutton, traditional Ambur style',
+   img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80'},
+  {id:12, name:'Chettinad Chicken Biryani', cat:'rice', price:219, r:4.8, rest:'Karaikudi Kitchen',   prep:30, veg:false, badge:'pop', desc:'Aromatic biryani with bold Chettinad spices and tender chicken',
+   img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80'},
+  {id:13, name:'Vegetable Biryani',         cat:'rice', price:159, r:4.5, rest:'Amma Samayal',        prep:25, veg:true,  badge:'veg', desc:'Fragrant basmati with seasonal vegetables and whole spices',
+   img:'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80'},
+  {id:14, name:'Curd Rice',                 cat:'rice', price:65,  r:4.8, rest:'Saravana Bhavan',     prep:5,  veg:true,  badge:'veg', desc:'Tempered curd rice with mustard, curry leaves, pomegranate',
+   img:'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=80'},
+  {id:15, name:'Lemon Rice',                cat:'rice', price:60,  r:4.6, rest:'Saravana Bhavan',     prep:8,  veg:true,  badge:'veg', desc:'Tangy turmeric rice with peanuts, mustard and curry leaves',
+   img:'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=80'},
+  {id:16, name:'Vanjiram Fish Biryani',     cat:'rice', price:279, r:4.8, rest:'Seashore Kitchen',    prep:35, veg:false, badge:'new', desc:'Seerkirai fish biryani in coastal Tamil style, aromatic and spicy',
+   img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80'},
+  {id:17, name:'Prawn Biryani',             cat:'rice', price:259, r:4.7, rest:'Seashore Kitchen',    prep:35, veg:false, badge:'',   desc:'Succulent prawns in dum biryani with fresh coastal spices',
+   img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80'},
+  {id:18, name:'Coconut Rice',              cat:'rice', price:65,  r:4.6, rest:'Amma Samayal',        prep:8,  veg:true,  badge:'veg', desc:'Fragrant rice tossed with fresh coconut, mustard, cashews',
+   img:'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=80'},
+
+  // ── CURRIES ──
+  {id:21, name:'Chettinad Chicken Curry', cat:'curry', price:179, r:4.9, rest:'Karaikudi Kitchen',  prep:20, veg:false, badge:'pop', desc:'Bold Chettinad spices, kalpasi, marathi mokku — fiery and aromatic',
+   img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:22, name:'Kuzhambu',                cat:'curry', price:89,  r:4.8, rest:'Amma Samayal',       prep:20, veg:true,  badge:'veg', desc:'Traditional Tamilnadu tamarind-based kuzhambu with vegetables',
+   img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80'},
+  {id:23, name:'Sambar',                  cat:'curry', price:55,  r:4.9, rest:'Murugan Idli Shop',  prep:15, veg:true,  badge:'veg', desc:'Classic lentil-vegetable sambar with drumstick and pearl onions',
+   img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80'},
+  {id:24, name:'Mutton Kuzhambu',         cat:'curry', price:199, r:4.8, rest:'Karaikudi Kitchen',  prep:30, veg:false, badge:'',   desc:'Slow-cooked mutton in spiced tamarind gravy — village style',
+   img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:25, name:'Rasam',                   cat:'curry', price:40,  r:4.7, rest:'Saravana Bhavan',    prep:10, veg:true,  badge:'veg', desc:'Peppery tomato rasam with cumin, curry leaves',
+   img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80'},
+  {id:26, name:'Egg Curry',               cat:'curry', price:120, r:4.6, rest:'Andhra Mess',        prep:15, veg:false, badge:'',   desc:'Boiled eggs in spiced onion-tomato gravy, country-style',
+   img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:27, name:'Avial',                   cat:'curry', price:75,  r:4.7, rest:'Amma Samayal',       prep:15, veg:true,  badge:'veg', desc:'Mixed vegetable in coconut-yogurt sauce, Kerala-Tamil fusion',
+   img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80'},
+
+  // ── SNACKS ──
+  {id:29, name:'Medu Vada (2 pcs)',  cat:'snack', price:40,  r:4.8, rest:'Saravana Bhavan',    prep:10, veg:true,  badge:'veg', desc:'Crispy lentil donuts with coconut chutney and sambar',
+   img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'},
+  {id:30, name:'Bonda (3 pcs)',      cat:'snack', price:35,  r:4.6, rest:'Murugan Idli Shop',  prep:10, veg:true,  badge:'veg', desc:'Deep-fried potato-stuffed lentil fritters — perfect tea-time snack',
+   img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'},
+  {id:31, name:'Onion Bajji',        cat:'snack', price:35,  r:4.5, rest:'Street Corner',      prep:8,  veg:true,  badge:'veg', desc:'Batter-fried onion fritters with green chutney',
+   img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'},
+  {id:34, name:'Chicken 65',         cat:'snack', price:149, r:4.9, rest:'Karaikudi Kitchen',  prep:18, veg:false, badge:'pop', desc:'Deep-fried spiced chicken Chennai style — crispy outside, juicy inside',
+   img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:36, name:'Kothu Parotta',      cat:'snack', price:99,  r:4.8, rest:'Karaikudi Kitchen',  prep:15, veg:false, badge:'pop', desc:'Shredded layered parotta tossed with egg/chicken masala on tawa',
+   img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80'},
+  {id:37, name:'Vegetable Kothu',    cat:'snack', price:79,  r:4.6, rest:'Amma Samayal',       prep:15, veg:true,  badge:'veg', desc:'Vegetarian kothu parotta with soya and masala',
+   img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'},
+  {id:33, name:'Pav Bhaji',          cat:'snack', price:89,  r:4.6, rest:'Bombay Chaat',       prep:15, veg:true,  badge:'veg', desc:'Spiced vegetable bhaji with buttered pav and lemon',
+   img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80'},
+  {id:38, name:'Egg Puffs (2 pcs)',  cat:'snack', price:50,  r:4.5, rest:'Street Corner',      prep:5,  veg:false, badge:'',   desc:'Flaky pastry puffs filled with spiced egg masala',
+   img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'},
+
+  // ── BURGERS ──
+  {id:39, name:'Classic Smash Burger',  cat:'burger', price:199, r:4.7, rest:'Burger Lab', prep:12, veg:false, badge:'',   desc:'Double smash patty, American cheese, pickles, special sauce',
+   img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'},
+  {id:40, name:'Masala Chicken Burger', cat:'burger', price:179, r:4.8, rest:'Burger Lab', prep:12, veg:false, badge:'new', desc:'Spiced grilled chicken, mint chutney, onion, in a sesame bun',
+   img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'},
+  {id:41, name:'Veg Paneer Burger',     cat:'burger', price:149, r:4.6, rest:'Burger Lab', prep:10, veg:true,  badge:'veg', desc:'Grilled paneer tikka patty with green chutney and veggies',
+   img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'},
+  {id:42, name:'BBQ Bacon Burger',      cat:'burger', price:229, r:4.7, rest:'Burger Lab', prep:15, veg:false, badge:'',   desc:'Crispy bacon, BBQ sauce, caramelised onions, cheddar',
+   img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'},
+
+  // ── PIZZA ──
+  {id:43, name:'Margherita Pizza',    cat:'pizza', price:249, r:4.8, rest:'La Piazza', prep:20, veg:true,  badge:'veg', desc:'San Marzano tomato, fresh mozzarella, basil, EVOO',
+   img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80'},
+  {id:44, name:'Chicken Tikka Pizza', cat:'pizza', price:299, r:4.7, rest:'La Piazza', prep:22, veg:false, badge:'pop', desc:'Tikka marinated chicken, capsicum, onion, mint base',
+   img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80'},
+  {id:45, name:'Paneer Tikka Pizza',  cat:'pizza', price:279, r:4.6, rest:'La Piazza', prep:20, veg:true,  badge:'veg', desc:'Marinated paneer, colourful peppers, tandoori sauce',
+   img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80'},
+  {id:46, name:'Pepperoni Pizza',     cat:'pizza', price:319, r:4.8, rest:'La Piazza', prep:22, veg:false, badge:'',   desc:'Loaded pepperoni, mozzarella, oregano on classic tomato base',
+   img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80'},
+
+  // ── DESSERTS ──
+  {id:47, name:'Payasam (Kheer)',     cat:'dessert', price:65,  r:4.8, rest:'Amma Samayal',    prep:10, veg:true, badge:'veg', desc:'Vermicelli payasam with condensed milk, saffron, dry fruits',
+   img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=600&q=80'},
+  {id:48, name:'Carrot Halwa',        cat:'dessert', price:55,  r:4.7, rest:'Amma Samayal',    prep:10, veg:true, badge:'veg', desc:'Classic carrot halwa cooked in ghee with cardamom',
+   img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=600&q=80'},
+  {id:49, name:'Jangiri',             cat:'dessert', price:45,  r:4.6, rest:'Sweet Surrender', prep:8,  veg:true, badge:'veg', desc:'Crispy deep-fried white urad dal rings soaked in sugar syrup',
+   img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=600&q=80'},
+  {id:51, name:'Chocolate Lava Cake', cat:'dessert', price:149, r:4.9, rest:'Sweet Surrender', prep:15, veg:true, badge:'new', desc:'Warm dark chocolate, molten centre, vanilla ice cream',
+   img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=600&q=80'},
+  {id:52, name:'Gulab Jamun (3 pcs)', cat:'dessert', price:55,  r:4.8, rest:'Sweet Surrender', prep:5,  veg:true, badge:'veg', desc:'Soft milk-solid balls in rose-scented sugar syrup',
+   img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=600&q=80'},
+
+  // ── DRINKS ──
+  {id:53, name:'Filter Coffee',        cat:'drinks', price:35, r:4.9, rest:'Murugan Idli Shop',  prep:5, veg:true, badge:'veg', desc:'Traditional South Indian decoction coffee, frothy and strong',
+   img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80'},
+  {id:54, name:'Masala Tea',           cat:'drinks', price:25, r:4.7, rest:'Street Corner',      prep:5, veg:true, badge:'veg', desc:'Ginger-cardamom chai, freshly brewed with full-fat milk',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+  {id:55, name:'Mango Lassi',          cat:'drinks', price:79, r:4.8, rest:'Amma Samayal',       prep:5, veg:true, badge:'veg', desc:'Thick Alphonso mango blended with yogurt and cardamom',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+  {id:56, name:'Nannari Sherbet',      cat:'drinks', price:45, r:4.7, rest:'Street Corner',      prep:3, veg:true, badge:'veg', desc:'Traditional Indian sarsaparilla sherbet, cooling and aromatic',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+  {id:57, name:'Tender Coconut Water', cat:'drinks', price:55, r:4.9, rest:'Seashore Kitchen',   prep:3, veg:true, badge:'veg', desc:'Fresh tender coconut, chilled and served with coconut flesh',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+  {id:58, name:'Jigarthanda',          cat:'drinks', price:69, r:4.8, rest:'Karaikudi Kitchen',  prep:5, veg:true, badge:'pop', desc:'Madurai special: milk, almond resin, nannari, ice cream',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+  {id:59, name:'Rose Milk',            cat:'drinks', price:45, r:4.6, rest:'Street Corner',      prep:3, veg:true, badge:'veg', desc:'Chilled rose syrup with full-fat milk, served over ice',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+  {id:60, name:'Fresh Lime Soda',      cat:'drinks', price:40, r:4.5, rest:'Bombay Chaat',       prep:3, veg:true, badge:'veg', desc:'Sweet/salted/masala option — freshly squeezed lime with soda',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80'},
+];
+
+const RESTS=[
+  {n:'Murugan Idli Shop',  c:'South Indian • Idli • Dosa',    r:4.9,t:'10-15 min',s:'open',e:'🏪',p:'₹30-₹100'},
+  {n:'Saravana Bhavan',    c:'South Indian • Meals',          r:4.8,t:'15-20 min',s:'open',e:'🏛️',p:'₹50-₹150'},
+  {n:'Karaikudi Kitchen',  c:'Chettinad • Chicken • Biryani', r:4.9,t:'20-30 min',s:'open',e:'🫕',p:'₹100-₹300'},
+  {n:'Amma Samayal',       c:'Home Style • Tamil',            r:4.8,t:'15-20 min',s:'busy',e:'👩‍🍳',p:'₹50-₹200'},
+  {n:'Star Biryani House', c:'Ambur Biryani • Mutton',        r:4.9,t:'25-35 min',s:'open',e:'⭐',p:'₹150-₹300'},
+  {n:'Seashore Kitchen',   c:'Seafood • Coastal Tamil',       r:4.7,t:'20-30 min',s:'open',e:'🦞',p:'₹150-₹350'},
+  {n:'Burger Lab',         c:'American • Burgers • Fries',    r:4.7,t:'12-18 min',s:'open',e:'🍔',p:'₹100-₹300'},
+  {n:'La Piazza',          c:'Italian • Pizza • Pasta',       r:4.8,t:'18-25 min',s:'open',e:'🍕',p:'₹200-₹450'},
+  {n:'Sweet Surrender',    c:'Desserts • Indian Sweets',      r:4.8,t:'8-12 min', s:'open',e:'🍰',p:'₹40-₹200'},
+  {n:'Street Corner',      c:'Street Food • Snacks',          r:4.6,t:'8-12 min', s:'busy',e:'🛺',p:'₹25-₹100'},
+  {n:'Andhra Mess',        c:'Andhra • Spicy • Meals',        r:4.7,t:'15-20 min',s:'open',e:'🌶️',p:'₹80-₹200'},
+  {n:'Bombay Chaat',       c:'North Indian • Chaat',          r:4.5,t:'10-15 min',s:'open',e:'🧆',p:'₹60-₹180'},
+];
+
+const INIT_REV=[
+  {id:1,name:'Priya Ramesh',  ini:'PR',food:'Chettinad Biryani at Karaikudi Kitchen',stars:5,text:'Absolutely outstanding biryani! Perfectly balanced spices. The chicken was fall-off-the-bone tender. Will order again and again!',date:'2 days ago',col:'#c0392b'},
+  {id:2,name:'Arjun Selvam',  ini:'AS',food:'Ghee Roast Dosa at Murugan Idli Shop',  stars:5,text:"Best dosa outside my grandmother's kitchen. The ghee was generous, the chutney trio was amazing.",date:'5 days ago',col:'#27ae60'},
+  {id:3,name:'Kavitha M',     ini:'KM',food:'Filter Coffee at Murugan Idli Shop',     stars:5,text:'Authentic South Indian filter coffee. Strong decoction, perfect milk ratio, and that characteristic frothy top.',date:'1 week ago',col:'#2980b9'},
+  {id:4,name:'Ravi Kumar',    ini:'RK',food:'Chicken 65 at Karaikudi Kitchen',        stars:5,text:'Crispy outside, juicy inside. The marinade has wonderful depth. Ordered extra for my family — everyone loved it!',date:'1 week ago',col:'#8e44ad'},
+  {id:5,name:'Deepa Sundaram',ini:'DS',food:'Kothu Parotta at Karaikudi Kitchen',     stars:4,text:'Loved the kothu parotta — the tawa sound while they prepare it is satisfying. Egg kothu was delicious.',date:'2 weeks ago',col:'#e67e22'},
+  {id:6,name:'Murugan P',     ini:'MP',food:'Idli Sambar Combo at Murugan Idli Shop', stars:5,text:'Soft idlis that melt in your mouth. The sambar had whole shallots and drumstick — exactly the way it should be made.',date:'2 weeks ago',col:'#16a085'},
+];
+
+// ═══════════ STATE ═══════════
+function sj(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch{return fb;}}
+let users   = sj('fc_users',[]);
+let me      = sj('fc_user',null);
+let cart    = sj('fc_cart',[]);
+let orders  = sj('fc_orders',[]);
+let reviews = sj('fc_reviews',INIT_REV);
+let items   = [...DB];
+let curF='all', curQ='', cnt=12, rstars=5;
+const AE='owner@Canteen.in', AP='admin123';
+
+if(!orders.length){
+  orders=[
+    {id:'FC-2025-001',customer:'Ravi Kumar',phone:'9876543210',items:'Idli x2, Sambar',amount:175,time:'10:32 AM',status:'delivered',payment:'cod',address:'12 Gandhi Nagar, Chennai'},
+    {id:'FC-2025-002',customer:'Priya S',   phone:'9123456780',items:'Chettinad Biryani x1',amount:369,time:'11:15 AM',status:'preparing',payment:'upi',address:'45 Anna Nagar, Chennai'},
+    {id:'FC-2025-003',customer:'Arjun M',   phone:'9988776655',items:'Ghee Dosa x2, Coffee x2',amount:248,time:'11:40 AM',status:'ready',payment:'card',address:'8 T Nagar, Chennai'},
+    {id:'FC-2025-004',customer:'Meena R',   phone:'9001234567',items:'Chicken 65, Kothu',amount:248,time:'12:05 PM',status:'pending',payment:'cod',address:'21 Adyar, Chennai'},
+  ];
+  localStorage.setItem('fc_orders',JSON.stringify(orders));
+}
+
+// ═══════════ LOGIN PAGE ═══════════
+function lpSwitch(tab){
+  const isL=(tab==='login');
+  document.getElementById('lp-tl').classList.toggle('active',isL);
+  document.getElementById('lp-tr').classList.toggle('active',!isL);
+  document.getElementById('lp-login-form').style.display=isL?'block':'none';
+  document.getElementById('lp-reg-form').style.display=isL?'none':'block';
+  showLpErr('');
+}
+function showLpErr(m){
+  const el=document.getElementById('lp-err');
+  el.textContent=m; el.style.display=m?'block':'none';
+}
+function lpSkip(){document.getElementById('lp').classList.add('gone');}
+function lpGoAdmin(){lpSkip();openModal('admin-login-modal');}
+
+function doLpLogin(){
+  showLpErr('');
+  const em=document.getElementById('lp-lemail').value.trim().toLowerCase();
+  const pw=document.getElementById('lp-lpass').value;
+  if(!em){showLpErr('Please enter your email address.');return;}
+  if(!pw){showLpErr('Please enter your password.');return;}
+  const u=users.find(x=>x.email===em&&x.pass===pw);
+  if(!u){showLpErr('Account not found. Please Register first or check your details.');return;}
+  signIn(u);
+}
+
+function doLpRegister(){
+  showLpErr('');
+  const fn=document.getElementById('lp-rfn').value.trim();
+  const ln=document.getElementById('lp-rln').value.trim();
+  const em=document.getElementById('lp-remail').value.trim().toLowerCase();
+  const ph=document.getElementById('lp-rphone').value.trim();
+  const pw=document.getElementById('lp-rpass').value;
+  if(!fn){showLpErr('Please enter your first name.');return;}
+  if(!em||!em.includes('@')){showLpErr('Please enter a valid email address.');return;}
+  if(pw.length<6){showLpErr('Password must be at least 6 characters long.');return;}
+  if(users.find(x=>x.email===em)){showLpErr('This email is already registered. Use Login instead.');return;}
+  const u={name:fn+(ln?' '+ln:''),email:em,pass:pw,phone:ph};
+  users.push(u);
+  localStorage.setItem('fc_users',JSON.stringify(users));
+  signIn(u);
+  toast('Account created! Welcome, '+fn+'! 🎉','t-s');
+}
+
+function signIn(u){
+  me=u;
+  localStorage.setItem('fc_user',JSON.stringify(u));
+  updateNav();
+  lpSkip();
+  toast('Welcome back, '+u.name.split(' ')[0]+'! 👋','t-s');
+}
+function doLogout(){me=null;localStorage.removeItem('fc_user');updateNav();toast('Logged out successfully','t-i');}
+function updateNav(){
+  const lb=document.getElementById('nav-login-btn'),lo=document.getElementById('nav-logout-btn'),ul=document.getElementById('ulabel');
+  if(me){lb.style.display='none';lo.style.display='';ul.style.display='';ul.textContent='👤 '+me.name.split(' ')[0];}
+  else{lb.style.display='';lo.style.display='none';ul.style.display='none';}
+}
+
+// ═══════════ INIT ═══════════
+document.addEventListener('DOMContentLoaded',()=>{
+  if(me) lpSkip();
+  renderMenu(); renderRests(); renderRevs(); renderCart(); updateNav(); setStars(5);
+});
+
+// ═══════════ MENU ═══════════
+function renderMenu(){
+  let d=[...items];
+  if(curF==='veg') d=d.filter(f=>f.veg);
+  else if(curF!=='all') d=d.filter(f=>f.cat===curF);
+  if(curQ) d=d.filter(f=>f.name.toLowerCase().includes(curQ)||f.rest.toLowerCase().includes(curQ)||f.desc.toLowerCase().includes(curQ));
+  const g=document.getElementById('food-grid');
+  const s=d.slice(0,cnt);
+  if(!s.length){
+    g.innerHTML='<p style="text-align:center;color:var(--gray);grid-column:1/-1;padding:40px;">No items found. Try a different filter!</p>';
+    document.getElementById('lmw').style.display='none'; return;
+  }
+  g.innerHTML=s.map(f=>{
+    const sn=f.name.replace(/\\/g,'\\').replace(/'/g,"\\'");
+    const si=f.img;
+    const bc=f.badge==='veg'?'badge-veg':f.badge==='new'?'badge-new':f.badge==='pop'?'badge-pop':'';
+    const bl=f.badge==='veg'?'Veg':f.badge==='new'?'New':f.badge==='pop'?'Popular':'';
+    return `<div class="fcard" onclick="openDetail(${f.id})">
+  <div class="fcard-img">
+    <img src="${si}" alt="${f.name}" loading="lazy" onerror="this.style.opacity=0">
+    ${f.badge?`<span class="fbadge ${bc}">${bl}</span>`:''}
+  </div>
+  <div class="fcard-body">
+    <div class="fcard-rest">${f.rest}</div>
+    <div class="fcard-name">${f.name}</div>
+    <div class="fcard-desc">${f.desc}</div>
+    <div class="fcard-foot">
+      <div class="fcard-price-wrap">
+        <div class="fcard-price">&#8377;${f.price}</div>
+        <div class="fcard-meta"><span class="star">&#9733;</span> ${f.r} &bull; ${f.prep} min</div>
+      </div>
+      <button class="add-btn"
+        onclick="event.stopPropagation();addToCart({id:${f.id},name:'${sn}',price:${f.price},img:'${si}',restaurant:'${f.rest}',category:'${f.cat}',veg:${f.veg}})"
+        title="Add ${f.name} to cart"
+        aria-label="Add to cart">&#43;</button>
+    </div>
+  </div>
+</div>`;
+  }).join('');
+  document.getElementById('lmw').style.display=d.length>cnt?'block':'none';
+}
+
+function loadMore(){cnt+=12;renderMenu();}
+function filterMenu(q){curQ=q.toLowerCase();cnt=12;renderMenu();}
+function setFilter(btn,f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); curF=f; cnt=12; renderMenu();
+}
+function catCk(card,f){
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('active'));
+  card.classList.add('active'); curF=f; cnt=12;
+  document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+  setTimeout(renderMenu,400);
+}
+
+// ═══════════ FOOD DETAIL ═══════════
+function openDetail(id){
+  const f=DB.find(x=>x.id===id); if(!f)return;
+  const sn=f.name.replace(/'/g,"\'");
+  document.getElementById('food-modal-body').innerHTML=`
+    <div style="border-radius:16px;height:230px;overflow:hidden;margin-bottom:20px;">
+      <img src="${f.img}" alt="${f.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.background='linear-gradient(135deg,#c0392b,#e74c3c)'">
+    </div>
+    <div style="font-size:.7rem;color:var(--red);font-weight:700;letter-spacing:.6px;text-transform:uppercase;">${f.rest}</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin:6px 0 10px;">${f.name}</h2>
+    <p style="color:var(--gray);line-height:1.8;margin-bottom:18px;">${f.desc}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;">
+      <span style="background:var(--lgray);padding:7px 14px;border-radius:9px;font-size:.82rem;font-weight:600;">&#9733; ${f.r}</span>
+      <span style="background:var(--lgray);padding:7px 14px;border-radius:9px;font-size:.82rem;font-weight:600;">&#9200; ${f.prep} min</span>
+      <span style="background:var(--lgray);padding:7px 14px;border-radius:9px;font-size:.82rem;font-weight:600;">${f.veg?'&#129382; Vegetarian':'&#129385; Non-Veg'}</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px;background:var(--lgray);border-radius:14px;">
+      <span style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--red);">&#8377;${f.price}</span>
+      <button onclick="addToCart({id:${f.id},name:'${sn}',price:${f.price},img:'${f.img}',restaurant:'${f.rest}',category:'${f.cat}',veg:${f.veg}});closeModal('food-modal')"
+        style="padding:12px 28px;background:var(--red);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s;"
+        onmouseover="this.style.background='var(--red2)'" onmouseout="this.style.background='var(--red)'">
+        Add to Cart &#128722;
+      </button>
+    </div>`;
+  openModal('food-modal');
+}
+
+// ═══════════ CART ═══════════
+function addToCart(it){
+  const ex=cart.find(c=>c.id===it.id);
+  if(ex){ex.qty++;}else{cart.push({...it,qty:1});}
+  saveCart(); renderCart(); updBadge();
+  toast(it.name+' added to cart! &#128722;','t-s');
+  toggleCart(true);
+}
+function chQty(id,d){
+  const it=cart.find(c=>c.id===id); if(!it)return;
+  it.qty+=d;
+  if(it.qty<=0) cart=cart.filter(c=>c.id!==id);
+  saveCart(); renderCart(); updBadge();
+}
+function clearCart(){cart=[];saveCart();renderCart();updBadge();}
+function saveCart(){localStorage.setItem('fc_cart',JSON.stringify(cart));}
+
+function renderCart(){
+  const w=document.getElementById('cart-wrap'), ft=document.getElementById('cart-ft');
+  if(!cart.length){
+    w.innerHTML='<div class="cart-empty"><div class="big">&#128722;</div><p style="font-weight:700;">Your cart is empty</p><p style="font-size:.8rem;margin-top:6px;color:#bbb;">Add delicious food to get started</p></div>';
+    ft.style.display='none'; return;
+  }
+  ft.style.display='block';
+  w.innerHTML=cart.map(i=>`
+    <div class="ci">
+      <div class="ci-img"><img src="${i.img||''}" alt="${i.name}" onerror="this.style.display='none'"></div>
+      <div class="ci-info">
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-rest">${i.restaurant||''}</div>
+        <div class="ci-foot">
+          <div class="ci-price">&#8377;${i.price*i.qty}</div>
+          <div class="qty-row">
+            <button class="qbtn" onclick="chQty(${i.id},-1)">&#8722;</button>
+            <span style="font-weight:700;min-width:20px;text-align:center;">${i.qty}</span>
+            <button class="qbtn" onclick="chQty(${i.id},1)">&#43;</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const tax=Math.round(sub*.05);
+  document.getElementById('ct-sub').textContent='&#8377;'+sub;
+  document.getElementById('ct-tax').textContent='&#8377;'+tax;
+  document.getElementById('ct-grand').textContent='&#8377;'+(sub+40+tax);
+}
+function updBadge(){document.getElementById('cartc').textContent=cart.reduce((s,i)=>s+i.qty,0);}
+function toggleCart(o){
+  const s=document.getElementById('cart-side');
+  if(o===true)s.classList.add('open');
+  else if(o===false)s.classList.remove('open');
+  else s.classList.toggle('open');
+}
+
+// ═══════════ CHECKOUT ═══════════
+function openCheckout(){
+  if(!cart.length){toast('Your cart is empty!','t-e');return;}
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const tax=Math.round(sub*.05), tot=sub+40+tax;
+  document.getElementById('order-sum').innerHTML=
+    cart.map(i=>`<div style="display:flex;justify-content:space-between;font-size:.84rem;padding:5px 0;border-bottom:1px solid #f0e6dc;">
+      <span>${i.name} x${i.qty}</span><strong>&#8377;${i.price*i.qty}</strong></div>`).join('')+
+    `<div style="display:flex;justify-content:space-between;font-size:.82rem;padding:5px 0;color:var(--gray);">
+      <span>Delivery + GST</span><span>&#8377;${40+tax}</span></div>`;
+  document.getElementById('o-total').textContent='&#8377;'+tot;
+  toggleCart(false); openModal('order-modal');
+}
+
+function placeOrder(){
+  const name=document.getElementById('o-name').value.trim();
+  const phone=document.getElementById('o-phone').value.trim();
+  const addr=document.getElementById('o-addr').value.trim();
+  if(!name||!phone||!addr){toast('Please fill all required fields!','t-e');return;}
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const tax=Math.round(sub*.05), tot=sub+40+tax;
+  const pay=document.querySelector('input[name="pay"]:checked')?.value||'cod';
+  const oid='FC-2025-'+String(orders.length+5).padStart(3,'0');
+  orders.push({id:oid,customer:name,phone,address:addr,
+    items:cart.map(i=>`${i.name} x${i.qty}`).join(', '),
+    amount:tot,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    status:'pending',payment:pay});
+  localStorage.setItem('fc_orders',JSON.stringify(orders));
+  clearCart(); closeModal('order-modal');
+  document.getElementById('conf-oid').textContent='Order '+oid+' — ₹'+tot;
+  document.getElementById('track-inp').value=oid;
+  openModal('conf-modal');
+  toast('Order '+oid+' placed! 🎉','t-s');
+}
+
+// ═══════════ TRACKING ═══════════
+function doTrack(){
+  const id=document.getElementById('track-inp').value.trim();
+  const o=orders.find(x=>x.id===id);
+  if(!o){toast('Order not found. Check the ID.','t-e');return;}
+  document.getElementById('tr-id').textContent=o.id+' • ₹'+o.amount;
+  document.getElementById('tr-meta').textContent=o.customer+' • '+o.time+' • '+o.payment.toUpperCase();
+  const sm={pending:0,preparing:1,ready:2,delivered:3}, cs=sm[o.status]??0;
+  const steps=[
+    {ic:'📋',t:'Order Placed',d:'Restaurant received your order'},
+    {ic:'👨‍🍳',t:'Preparing',d:'Chefs are cooking your food'},
+    {ic:'✅',t:'Ready for Delivery',d:'Your food is packed and ready'},
+    {ic:'🎉',t:'Delivered',d:'Enjoy your meal!'}
+  ];
+  document.getElementById('ts-wrap').innerHTML=steps.map((s,i)=>{
+    const done=i<cs, active=i===cs;
+    return `<div class="ts-row">
+      ${i<3?`<div class="ts-line${done?' d':''}"></div>`:''}
+      <div class="ts-dot ${done?'ts-done':active?'ts-act':'ts-wait'}">${s.ic}</div>
+      <div>
+        <div class="ts-t" style="${active?'color:var(--red);':''}">${s.t}</div>
+        <div class="ts-d">${active?'In progress…':done?'Completed ✓':'Waiting'}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('track-result').style.display='block';
+}
+
+// ═══════════ REVIEWS ═══════════
+function renderRevs(){
+  document.getElementById('rev-grid').innerHTML=reviews.map(r=>`
+    <div class="rvc">
+      <div class="rv-top">
+        <div class="rv-av" style="background:${r.col||'#c0392b'}">${r.ini||r.name.slice(0,2).toUpperCase()}</div>
+        <div><div class="rv-name">${r.name}</div><div class="rv-date">${r.date}</div></div>
+      </div>
+      <div class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="rv-text">${r.text}</div>
+      <div class="rv-food">🍽️ ${r.food}</div>
+    </div>`).join('');
+}
+function setStars(n){
+  rstars=n;
+  document.querySelectorAll('#star-sel span').forEach((s,i)=>{
+    s.classList.toggle('on',i<n);
+    s.style.color=i<n?'var(--gold)':'#ddd';
+  });
+}
+function submitReview(){
+  const name=document.getElementById('rv-name').value.trim();
+  const food=document.getElementById('rv-food').value.trim();
+  const text=document.getElementById('rv-text').value.trim();
+  if(!name||!food||!text){toast('Please fill all review fields','t-e');return;}
+  reviews.unshift({id:Date.now(),name,ini:name.slice(0,2).toUpperCase(),food,stars:rstars,text,date:'Just now',col:'#c0392b'});
+  localStorage.setItem('fc_reviews',JSON.stringify(reviews));
+  renderRevs();
+  document.getElementById('rv-name').value='';
+  document.getElementById('rv-food').value='';
+  document.getElementById('rv-text').value='';
+  toast('Review submitted! 🌟','t-s');
+}
+
+// ═══════════ RESTAURANTS ═══════════
+function renderRests(){
+  document.getElementById('rest-grid').innerHTML=RESTS.map(r=>`
+    <div class="rcard">
+      <div class="rcard-img">${r.e}<div class="rst-badge ${r.s==='open'?'rb-open':'rb-busy'}">${r.s==='open'?'✅ Open':'⏳ Busy'}</div></div>
+      <div class="rcard-body">
+        <div class="rcard-name">${r.n}</div>
+        <div style="font-size:.8rem;color:var(--gray);margin-bottom:10px;">${r.c}</div>
+        <div class="rcard-meta"><span>★ ${r.r}</span><span>⏱ ${r.t}</span><span>💰 ${r.p}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════ ADMIN ═══════════
+function doAdminLogin(){
+  const e=document.getElementById('al-em').value.trim(),p=document.getElementById('al-pw').value;
+  if(e===AE&&p===AP){closeModal('admin-login-modal');document.getElementById('adm-name').textContent='Welcome, Admin';openAdmin();}
+  else toast('Invalid owner credentials','t-e');
+}
+function openAdmin(){document.getElementById('admin').classList.add('open');document.body.style.overflow='hidden';renderAdmStats();renderAdmOrders();renderAdmMenu();renderAnalytics();renderAdmRevs();}
+function closeAdmin(){document.getElementById('admin').classList.remove('open');document.body.style.overflow='';}
+function admTab(btn,tab){
+  document.querySelectorAll('.adm-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  ['ao','am','aa','ar'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  const el=document.getElementById(tab);if(el)el.style.display=tab==='aa'?'grid':'block';
+  if(tab==='aa')renderAnalytics();
+}
+function renderAdmStats(){
+  document.getElementById('adm-stats').innerHTML=[
+    ['Total Orders',orders.length],
+    ['Revenue','₹'+orders.reduce((s,o)=>s+o.amount,0).toLocaleString()],
+    ['Pending',orders.filter(o=>o.status==='pending').length],
+    ['Menu Items',items.length],
+    ['Reviews',reviews.length],
+  ].map(([l,v])=>`<div class="as-c"><div class="as-n">${v}</div><div class="as-l">${l}</div></div>`).join('');
+}
+function renderAdmOrders(){
+  document.getElementById('otbody').innerHTML=orders.map(o=>`
+    <tr>
+      <td><strong>${o.id}</strong></td>
+      <td>${o.customer}<br><span style="font-size:.72rem;color:var(--gray);">${o.phone}</span></td>
+      <td style="max-width:180px;font-size:.8rem;">${o.items}</td>
+      <td><strong>₹${o.amount}</strong></td>
+      <td>${o.time}</td>
+      <td>${o.payment.toUpperCase()}</td>
+      <td><span class="sb ${o.status==='pending'?'sp':o.status==='preparing'?'sr':o.status==='ready'?'sk':'sd'}">${o.status}</span></td>
+      <td>
+        <select class="act-sel" onchange="updOrd('${o.id}',this.value)">
+          ${['pending','preparing','ready','delivered'].map(s=>`<option value="${s}"${o.status===s?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`).join('');
+}
+function filtOrders(q){
+  const filt=document.getElementById('sfilt').value;
+  const qr=(q||'').toLowerCase();
+  document.querySelectorAll('#otbody tr').forEach(r=>{
+    const t=r.textContent.toLowerCase();
+    r.style.display=(!filt||t.includes(filt))&&(!qr||t.includes(qr))?'':'none';
+  });
+}
+function updOrd(id,st){const o=orders.find(x=>x.id===id);if(o){o.status=st;localStorage.setItem('fc_orders',JSON.stringify(orders));renderAdmStats();toast('Order '+id+' updated to '+st,'t-s');}}
+function renderAdmMenu(){
+  document.getElementById('mtbody').innerHTML=items.map(f=>`
+    <tr>
+      <td><strong>${f.name}</strong></td>
+      <td>${f.cat}</td>
+      <td>₹${f.price}</td>
+      <td>${f.veg?'Veg':'Non-Veg'}</td>
+      <td><button onclick="rmItem(${f.id})" style="padding:5px 12px;border:1px solid var(--red);background:none;color:var(--red);border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;">Remove</button></td>
+    </tr>`).join('');
+}
+function rmItem(id){items=items.filter(f=>f.id!==id);renderAdmMenu();renderAdmStats();renderMenu();toast('Item removed','t-i');}
+function addMenuItem(){
+  const name=document.getElementById('ni-name').value.trim();
+  const price=parseInt(document.getElementById('ni-price').value);
+  const cat=document.getElementById('ni-cat').value;
+  if(!name||!price){toast('Please fill required fields','t-e');return;}
+  const ci={dosa:'https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=80',rice:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80',curry:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80',snack:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80',burger:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80',pizza:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80',dessert:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=600&q=80',drinks:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80'};
+  items.push({
+    id:Date.now(),name,cat,price,r:4.5,
+    rest:document.getElementById('ni-rest').value||'My Restaurant',
+    img:ci[cat]||ci.curry,
+    desc:document.getElementById('ni-desc').value||'Freshly prepared with quality ingredients',
+    badge:'new',veg:document.getElementById('ni-type').value==='veg',
+    prep:parseInt(document.getElementById('ni-prep').value)||15
+  });
+  closeModal('add-item-modal');renderAdmMenu();renderAdmStats();renderMenu();
+  toast('"'+name+'" added to menu! ✅','t-s');
+}
+function renderAnalytics(){
+  const w=document.getElementById('analytics-wrap');if(!w)return;
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const vals=[3200,4100,2800,5600,4900,7200,6300];
+  const mx=Math.max(...vals);
+  w.innerHTML=`
+    <div style="background:#fff;border-radius:18px;padding:26px;box-shadow:var(--sh2);">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;margin-bottom:20px;">Revenue This Week</h3>
+      <div class="bar-c">${vals.map((v,i)=>`<div class="bw"><div class="bv">₹${(v/1000).toFixed(1)}k</div><div class="bar${i===5?' hi':''}" style="height:${Math.round(v/mx*130)}px;"></div><div class="bl">${days[i]}</div></div>`).join('')}</div>
+    </div>
+    <div style="background:#fff;border-radius:18px;padding:26px;box-shadow:var(--sh2);">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;margin-bottom:18px;">Top Dishes</h3>
+      ${[{n:'Ambur Biryani',o:52,p:88},{n:'Chicken 65',o:44,p:75},{n:'Ghee Dosa',o:41,p:70},{n:'Chettinad Curry',o:36,p:61},{n:'Filter Coffee',o:89,p:100}]
+        .map(x=>`<div class="pb-w"><div class="pb-i"><span>${x.n}</span><span>${x.o} orders</span></div><div class="pb-bg"><div class="pb-fill" style="width:${x.p}%"></div></div></div>`).join('')}
+    </div>`;
+}
+function renderAdmRevs(){
+  document.getElementById('rtbody').innerHTML=reviews.map(r=>`
+    <tr>
+      <td><strong>${r.name}</strong></td>
+      <td style="font-size:.8rem;">${r.food}</td>
+      <td style="color:var(--gold);">${'★'.repeat(r.stars)}</td>
+      <td style="max-width:240px;font-size:.8rem;color:var(--gray);">${r.text.slice(0,90)}${r.text.length>90?'…':''}</td>
+      <td style="font-size:.75rem;color:var(--gray);">${r.date}</td>
+      <td><button onclick="delRev(${r.id})" style="padding:4px 10px;border:1px solid var(--red);background:none;color:var(--red);border-radius:6px;font-size:.75rem;cursor:pointer;">Delete</button></td>
+    </tr>`).join('');
+}
+function delRev(id){reviews=reviews.filter(r=>r.id!==id);localStorage.setItem('fc_reviews',JSON.stringify(reviews));renderRevs();renderAdmRevs();renderAdmStats();toast('Review deleted','t-i');}
+
+// ═══════════ UTILITIES ═══════════
+function subscribe(){
+  const e=document.getElementById('nl-em').value.trim();
+  if(!e||!e.includes('@')){toast('Enter a valid email','t-e');return;}
+  document.getElementById('nl-em').value='';
+  toast('Subscribed successfully! 🎉','t-s');
+}
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  if(!document.querySelector('.modal.open')&&!document.getElementById('admin').classList.contains('open'))
+    document.body.style.overflow='';
+}
+function toast(msg,type='t-i'){
+  const c=document.getElementById('toasts'), d=document.createElement('div');
+  d.className='toast '+type; d.innerHTML=msg; c.appendChild(d);
+  setTimeout(()=>{d.style.opacity='0';d.style.transform='translateX(30px)';d.style.transition='all .3s';setTimeout(()=>d.remove(),300);},3000);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+    document.getElementById('lp').classList.add('gone');
+    document.body.style.overflow='';
+  }
+});
+window.addEventListener('scroll',()=>{
+  const ss=['home','categories','menu','restaurants','how','reviews','contact'];
+  let cur='home';
+  ss.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=80)cur=id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+</script>
+</body>
+</html>
